@@ -7,6 +7,10 @@ LINE = "WILT is the conservation fund where each token waters one neglected hous
 
 
 def main():
+    # Gate: bounty requires one line of 1-160 characters, not blank.
+    stripped = LINE.strip()
+    if not stripped or len(LINE) > 160 or "\n" in LINE or "\r" in LINE:
+        raise ValueError("entry line must be a single non-empty line of 1-160 characters")
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if output_dir:
         base = Path(output_dir)
